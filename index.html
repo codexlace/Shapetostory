@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape to Story</title>
+  <meta name="description" content="A beginner-friendly character drawing coach for building characters from simple shapes.">
+  <meta name="theme-color" content="#ff7a66">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <img src="icon-192.png" alt="" class="brand-icon">
+      <div>
+        <h1>Shape to Story</h1>
+        <p>Build characters from simple shapes.</p>
+      </div>
+    </div>
+    <div class="status-row">
+      <span id="offlineChip" class="chip">Checking connection…</span>
+      <button id="installBtn" class="ghost-btn" hidden>Install</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="home">Home</button>
+    <button class="tab" data-view="lessons">Lessons</button>
+    <button class="tab" data-view="practice">Practice</button>
+    <button class="tab" data-view="builder">Builder</button>
+    <button class="tab" data-view="progress">Progress</button>
+  </nav>
+
+  <main id="main" class="shell">
+    <aside class="sidebar">
+      <button class="side-link active" data-view="home">🏠 Home</button>
+      <button class="side-link" data-view="lessons">📚 Lessons</button>
+      <button class="side-link" data-view="practice">✏️ Practice</button>
+      <button class="side-link" data-view="builder">🧩 Builder</button>
+      <button class="side-link" data-view="progress">🏆 Progress</button>
+    </aside>
+
+    <section class="content">
+      <section id="home" class="view active" aria-labelledby="homeTitle">
+        <div class="hero-card doodle-card">
+          <div>
+            <p class="eyebrow">Today’s studio mission</p>
+            <h2 id="homeTitle">Turn shapes into a character people remember.</h2>
+            <p>Start with circles, squares, and triangles. Add personality, pose, outfit, and one signature detail.</p>
+            <div class="action-row">
+              <button class="primary-btn" data-jump="practice">Generate Prompt</button>
+              <button class="secondary-btn" data-jump="lessons">Continue Lessons</button>
+            </div>
+          </div>
+          <div class="mascot" aria-hidden="true">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="legs"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <h3>Current Coach Tip</h3>
+            <p id="coachTip">Complete one lesson to unlock a personalized tip.</p>
+          </article>
+          <article class="card">
+            <h3>Progress</h3>
+            <div class="progress-ring" id="progressRing">0%</div>
+            <p id="progressSummary">No lessons completed yet.</p>
+          </article>
+          <article class="card">
+            <h3>Saved Characters</h3>
+            <p class="big-number" id="savedCount">0</p>
+            <p>Character briefs saved on this device.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lessons" class="view" aria-labelledby="lessonsTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Beginner roadmap</p>
+            <h2 id="lessonsTitle">Lesson Path</h2>
+          </div>
+          <button id="resetProgressBtn" class="ghost-btn danger">Reset progress</button>
+        </div>
+        <div id="lessonList" class="lesson-list"></div>
+      </section>
+
+      <section id="practice" class="view" aria-labelledby="practiceTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Rule-based drawing prompt</p>
+            <h2 id="practiceTitle">Practice Studio</h2>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <form id="promptForm" class="card form-card">
+            <label>
+              Theme
+              <select id="themeSelect">
+                <option value="forest">Forest</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="school">School</option>
+                <option value="space">Space</option>
+                <option value="creature">Creature</option>
+              </select>
+            </label>
+            <label>
+              Mood
+              <select id="moodSelect">
+                <option value="cheerful">Cheerful</option>
+                <option value="brave">Brave</option>
+                <option value="shy">Shy</option>
+                <option value="mysterious">Mysterious</option>
+                <option value="chaotic">Chaotic</option>
+              </select>
+            </label>
+            <label>
+              Difficulty
+              <select id="difficultySelect">
+                <option value="easy">Easy: 3 shapes</option>
+                <option value="medium">Medium: pose + outfit</option>
+                <option value="challenge">Challenge: full mini-sheet</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Create Prompt</button>
+          </form>
+
+          <article class="prompt-card">
+            <h3>Your Prompt</h3>
+            <p id="promptOutput">Choose a theme and mood, then create a prompt.</p>
+            <ul id="promptSteps" class="check-list"></ul>
+            <button id="completePracticeBtn" class="secondary-btn">Mark Practice Complete</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="builder" class="view" aria-labelledby="builderTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Character planning</p>
+            <h2 id="builderTitle">Character Builder</h2>
+          </div>
+        </div>
+
+        <form id="characterForm" class="builder-grid">
+          <div class="card form-card">
+            <label>Name <input id="charName" required placeholder="Milo"></label>
+            <label>Role <input id="charRole" placeholder="Forest explorer"></label>
+            <label>Primary trait
+              <select id="charTrait">
+                <option value="cheerful">Cheerful</option>
+                <option value="brave">Brave</option>
+                <option value="shy">Shy</option>
+                <option value="mysterious">Mysterious</option>
+                <option value="chaotic">Chaotic</option>
+              </select>
+            </label>
+            <label>Story note <textarea id="charStory" placeholder="What do they want?"></textarea></label>
+            <button class="primary-btn" type="submit">Save Character</button>
+          </div>
+
+          <article class="card">
+            <h3>Design Suggestions</h3>
+            <div id="designAdvice"></div>
+          </article>
+        </form>
+
+        <h3 class="subheading">Saved Character Briefs</h3>
+        <div id="characterList" class="character-list"></div>
+      </section>
+
+      <section id="progress" class="view" aria-labelledby="progressTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Local progress coach</p>
+            <h2 id="progressTitle">Progress</h2>
+          </div>
+        </div>
+        <div id="skillBars" class="skill-bars"></div>
+        <article class="card">
+          <h3>Next Best Step</h3>
+          <p id="nextStep">Complete a practice or lesson to get a recommendation.</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <template id="lessonTemplate">
+    <article class="lesson-card">
+      <div>
+        <span class="lesson-number"></span>
+        <h3></h3>
+        <p></p>
+      </div>
+      <button class="secondary-btn"></button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
